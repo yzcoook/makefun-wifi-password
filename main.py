@@ -10,6 +10,7 @@ LINE = "Our Wi-Fi password is 'incorrect', so every guest who mistypes it gets a
 
 # The gate requires one line of 1-140 characters: refuse to write anything else.
 assert "\n" not in LINE and 1 <= len(LINE) <= 140, "entry line must be a single line of 1-140 characters"
+assert LINE == LINE.strip(), "entry line must not have leading or trailing whitespace"
 
 
 def main() -> None:
